@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>카드뉴스생성기 | 샤인부동산</title>
+<meta name="description" content="주제를 입력하면 인스타그램용 부동산 카드뉴스를 AI가 만들어 이미지로 저장합니다.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block" rel="stylesheet">
+<link rel="stylesheet" href="assets/tools.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;padding:20px}
+.slide{background:var(--bg);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.slide canvas{width:100%;height:auto;display:block;background:#fff}
+.slide .bar{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;font-size:12px;color:var(--muted);border-top:1px solid var(--line)}
+.slide .bar .btn{padding:5px 10px;font-size:12px}
+.edit{border-top:1px solid var(--subtle)}
+.edit details{border-bottom:1px solid var(--subtle)}
+.edit summary{cursor:pointer;padding:12px 20px;font-weight:700;font-size:14px;list-style:none;display:flex;justify-content:space-between}
+.edit summary::-webkit-details-marker{display:none}
+.edit summary span{color:var(--muted);font-weight:500;font-size:12px}
+.edit .eb{padding:0 20px 16px}
+.cap{padding:16px 20px;border-top:1px solid var(--subtle)}
+.cap textarea{width:100%;min-height:120px;border:1px solid var(--line-2);border-radius:8px;padding:10px 12px;font-size:14px;line-height:22px;resize:vertical}
+.theme input{position:absolute;opacity:0}
+.theme{display:flex;gap:8px}
+.theme label{flex:1;cursor:pointer;border:2px solid var(--line);border-radius:10px;padding:8px;text-align:center;font-size:12px;font-weight:700}
+.theme label i{display:block;height:28px;border-radius:6px;margin-bottom:6px}
+.theme input:checked+label{border-color:var(--gold)}
+.theme input:focus-visible+label{outline:2px solid var(--gold);outline-offset:2px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><span class="top">샤인부동산 <span class="tag">동작구 아파트 전문</span></span><small>SHINE REAL ESTATE</small></a>
+    <nav class="menu" aria-label="주요 메뉴">
+      <a href="index.html#ceo">대표 소개</a><a href="index.html#listings">추천 매물</a><a href="index.html#market">시장 브리핑</a><a href="index.html#services">서비스</a><a href="index.html#faq">FAQ</a><a href="index.html#location">오시는 길</a><a class="tl" href="blog-studio.html">블로그스튜디오</a><a class="tl cur" href="card-news.html">카드뉴스생성기</a>
+    </nav>
+    <div class="nav-r">
+      <button class="btn line sm keybtn" id="keyBtn" type="button"><span class="dot"></span><span class="lbl">AI 설정</span></button>
+      <button class="burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="drawer"><span class="ms">menu</span></button>
+    </div>
+  </div>
+  <nav class="drawer" id="drawer" aria-label="모바일 메뉴">
+    <a href="index.html#ceo">대표 소개</a><a href="index.html#listings">추천 매물</a><a href="index.html#market">시장 브리핑</a><a href="index.html#faq">자주 묻는 질문</a><a href="index.html#location">오시는 길</a><a href="blog-studio.html">블로그스튜디오</a><a href="card-news.html">카드뉴스생성기</a>
+  </nav>
+</header>
+
+<section class="phead">
+  <div class="wrap">
+    <p class="kicker">Card News Generator</p>
+    <h1>카드뉴스생성기</h1>
+    <p>주제를 입력하면 AI가 인스타그램용 카드뉴스 문구를 쓰고, 샤인부동산 디자인으로 이미지를 만들어 줍니다. 문구는 장마다 직접 고칠 수 있고, PNG 이미지와 게시글(캡션·해시태그)을 함께 받을 수 있습니다.</p>
+    <div class="pills"><span class="pill gold"><span class="ms">crop_square</span>1080×1080 / 1080×1350</span><span class="pill soft"><span class="ms">download</span>PNG · ZIP 저장</span><span class="pill soft"><span class="ms">edit</span>문구 직접 수정</span></div>
+  </div>
+</section>
+
+<main class="wrap tool">
+  <aside class="side">
+    <div class="panel">
+      <div class="ph"><h2><span class="ms">tune</span>카드뉴스 설정</h2></div>
+      <form class="pb" id="form" novalidate>
+        <div class="fld">
+          <label for="topic">주제 <i>*</i></label>
+          <input id="topic" required maxlength="100" placeholder="예: 전세 계약 전 꼭 확인할 5가지">
+          <div class="examples" id="ex">
+            <button type="button">전세 계약 전 꼭 확인할 5가지</button>
+            <button type="button">월세 중개보수 계산법</button>
+            <button type="button">상도동 생활권 한눈에 보기</button>
+            <button type="button">전입신고·확정일자 언제 하나요?</button>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="fld"><label for="count">장수</label>
+            <select id="count"><option value="5">5장</option><option value="7" selected>7장</option><option value="10">10장</option></select></div>
+          <div class="fld"><label for="ratio">비율</label>
+            <select id="ratio"><option value="1350">4:5 (1080×1350)</option><option value="1080">1:1 (1080×1080)</option></select></div>
+        </div>
+        <div class="fld"><span class="lbl">디자인 테마</span>
+          <div class="theme">
+            <input type="radio" name="theme" id="th1" value="navy" checked><label for="th1"><i style="background:linear-gradient(135deg,#0F172A,#334155)"></i>네이비</label>
+            <input type="radio" name="theme" id="th2" value="light"><label for="th2"><i style="background:#F8FAFC;border:1px solid #E2E8F0"></i>화이트</label>
+            <input type="radio" name="theme" id="th3" value="gold"><label for="th3"><i style="background:linear-gradient(135deg,#FEF3C7,#F59E0B)"></i>골드</label>
+          </div>
+        </div>
+        <div class="fld"><label for="reader">독자</label>
+          <select id="reader"><option>전월세 임차인(신혼부부 포함)</option><option>실거주 매수 고객</option><option>일반 투자자</option><option>상가 창업 예정자</option><option>집주인(매도·임대)</option></select></div>
+        <div class="fld"><label for="ref">참고 자료 (선택)</label>
+          <textarea id="ref" placeholder="넣고 싶은 수치나 내용. 여기 없는 수치는 AI가 지어내지 않고 [확인 필요]로 표시합니다."></textarea></div>
+        <button class="btn navy lg gen" id="go" type="submit"><span class="ms">auto_awesome</span>AI로 카드뉴스 만들기</button>
+        <button class="btn line gen" id="tpl" type="button" style="margin-top:8px"><span class="ms">dashboard_customize</span>AI 없이 빈 템플릿으로 시작</button>
+        <div class="status" id="status" role="status" aria-live="polite"></div>
+        <p class="note"><b>인스타그램 게시:</b> 인스타그램은 PC에서 자동 게시 기능을 제공하지 않습니다. <b>전체 ZIP 저장</b> 후 휴대폰으로 옮겨 순서대로 올리고, 캡션을 붙여넣으세요.</p>
+      </form>
+    </div>
+  </aside>
+
+  <section class="panel" aria-label="카드뉴스 결과">
+    <div class="ph">
+      <h2><span class="ms">collections</span>미리보기 <span id="n" style="color:var(--muted);font-weight:500;font-size:13px"></span></h2>
+      <div class="toolbar">
+        <button class="btn line sm" id="cpCap" type="button" disabled><span class="ms">content_copy</span>캡션 복사</button>
+        <button class="btn gold sm" id="zip" type="button" disabled><span class="ms">folder_zip</span>전체 ZIP 저장</button>
+      </div>
+    </div>
+    <div id="grid" class="grid"><div class="empty" style="grid-column:1/-1"><span class="ms">view_carousel</span>왼쪽에 주제를 입력하고 <b>AI로 카드뉴스 만들기</b>를 누르세요.</div></div>
+    <div class="edit" id="edit" hidden></div>
+    <div class="cap" id="capBox" hidden>
+      <div class="fld" style="margin:0"><label for="caption">인스타그램 캡션 · 해시태그</label><textarea id="caption"></textarea></div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© 2016–2026 SHINE REAL ESTATE · 샤인공인중개사사무소 · AI 결과물은 초안이며, 게시 전 내용을 반드시 확인하세요.</div></footer>
+
+<dialog id="keyDlg" aria-labelledby="keyTitle">
+  <form class="dlg" method="dialog">
+    <h3 id="keyTitle">AI 설정 (Anthropic API 키)</h3>
+    <p>블로그스튜디오와 카드뉴스생성기는 Anthropic의 Claude AI를 사용합니다. 키는 <b>이 브라우저에만 저장</b>되고, AI 서버(api.anthropic.com) 외에는 전송되지 않습니다.</p>
+    <ol><li>console.anthropic.com 에 로그인</li><li>API Keys 메뉴에서 키 발급 (sk-ant- 로 시작)</li><li>아래 칸에 붙여넣고 저장</li></ol>
+    <div class="fld"><label for="keyInput">API 키</label><input id="keyInput" type="password" autocomplete="off" placeholder="sk-ant-..."></div>
+    <div class="state" id="keyState"></div>
+    <div class="warn">공용 PC에서는 사용 후 꼭 <b>키 삭제</b>를 누르세요. 사용량만큼 API 요금이 청구됩니다.</div>
+    <div class="acts"><button class="btn line sm" id="keyDel">키 삭제</button><button class="btn line sm" id="keyClose">닫기</button><button class="btn navy sm" id="keySave">저장</button></div>
+  </form>
+</dialog>
+
+<script type="module">
+import { BRAND, BRAND_SYSTEM, generateJSON, explainError, mountKeyDialog, mountMenu, getKey, copyText, download } from "./assets/tools.js";
+
+mountKeyDialog(); mountMenu();
+const $ = (id) => document.getElementById(id);
+const st = $("status");
+let deck = null; // { slides:[{kind,kicker,title,body,points[]}], caption, hashtags[] }
+
+$("ex").addEventListener("click", (e) => { if (e.target.tagName === "BUTTON") { $("topic").value = e.target.textContent; $("topic").focus(); } });
+function say(msg, kind) { st.className = "status" + (kind === "err" ? " err" : ""); st.innerHTML = (kind === "busy" ? '<span class="spin"></span>' : "") + `<span>${msg}</span>`; }
+const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+// ---------- AI 생성 ----------
+const SCHEMA = {
+  type: "object", additionalProperties: false, required: ["slides", "caption", "hashtags"],
+  properties: {
+    slides: { type: "array", items: {
+      type: "object", additionalProperties: false, required: ["kind", "kicker", "title", "body", "points"],
+      properties: {
+        kind: { type: "string", enum: ["cover", "content", "cta"] },
+        kicker: { type: "string" }, title: { type: "string" }, body: { type: "string" },
+        points: { type: "array", items: { type: "string" } },
+      } } },
+    caption: { type: "string" },
+    hashtags: { type: "array", items: { type: "string" } },
+  },
+};
+const CARD_SYSTEM = BRAND_SYSTEM + `
+
+[인스타그램 카드뉴스 작성 규칙]
+- 첫 장 kind="cover": kicker는 짧은 분류(예: "전세 가이드"), title은 12~22자의 강한 질문형/숫자형 제목(과장 금지), body는 1문장 부제(30자 이내), points는 빈 배열.
+- 중간 장 kind="content": kicker는 "POINT 1"처럼 순서 표시, title은 18자 이내, body는 60자 이내 1~2문장, points는 0~3개(각 22자 이내). 한 장에 한 가지 메시지만.
+- 마지막 장 kind="cta": kicker "상담 안내", title은 슬로건 "오래가는 신뢰로, 첫 인연을 소중하게" 계열의 짧은 문장, body는 상담 안내 1문장, points는 빈 배열(연락처는 디자인에 자동으로 들어갑니다).
+- caption: 인스타그램 본문 3~6문장 + 마지막 줄에 "※ 참고용 정보이며 투자 권유가 아닙니다. ${BRAND.office} ${BRAND.tel}".
+- hashtags: '#'을 붙인 10~15개 (동작구·상도동 등 지역 태그 포함).
+- 제공되지 않은 수치는 쓰지 말고 필요하면 [확인 필요]로 둡니다.`;
+
+$("form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const topic = $("topic").value.trim();
+  if (!topic) { say("주제를 입력해 주세요.", "err"); $("topic").focus(); return; }
+  if (!getKey()) { say("먼저 오른쪽 위 'AI 설정'에서 API 키를 저장하거나, 빈 템플릿으로 시작하세요.", "err"); $("keyBtn").click(); return; }
+  const n = +$("count").value;
+  $("go").disabled = true; say("AI가 카드뉴스 문구를 쓰고 있습니다… (20~60초)", "busy");
+  try {
+    const out = await generateJSON({ system: CARD_SYSTEM, schema: SCHEMA, effort: "medium",
+      prompt: `주제: ${topic}\n독자: ${$("reader").value}\n총 장수: ${n}장 (cover 1장 + content ${n - 2}장 + cta 1장)\n참고 자료:\n${$("ref").value.trim() || "(없음)"}` });
+    deck = out; await drawAll(); say(`${deck.slides.length}장 완성. 문구를 확인·수정한 뒤 저장하세요.`);
+  } catch (err) { say(err instanceof SyntaxError ? "AI 응답을 읽지 못했습니다. 다시 시도해 주세요." : explainError(err), "err"); }
+  finally { $("go").disabled = false; }
+});
+
+$("tpl").addEventListener("click", async () => {
+  const topic = $("topic").value.trim() || "카드뉴스 제목을 입력하세요";
+  const n = +$("count").value, slides = [{ kind: "cover", kicker: "샤인부동산 가이드", title: topic, body: "부제를 입력하세요", points: [] }];
+  for (let i = 1; i <= n - 2; i++) slides.push({ kind: "content", kicker: "POINT " + i, title: "핵심 포인트 " + i, body: "설명 문장을 입력하세요.", points: [] });
+  slides.push({ kind: "cta", kicker: "상담 안내", title: "오래가는 신뢰로, 첫 인연을 소중하게", body: "궁금한 점은 편하게 문의해 주세요.", points: [] });
+  deck = { slides, caption: topic + "\n\n※ 참고용 정보이며 투자 권유가 아닙니다. " + BRAND.office + " " + BRAND.tel, hashtags: ["#샤인부동산", "#동작구부동산", "#상도동부동산"] };
+  await drawAll(); say("빈 템플릿을 만들었습니다. 아래에서 장마다 문구를 입력하세요.");
+});
+
+// ---------- 캔버스 렌더링 ----------
+const THEMES = {
+  navy:  { bg: ["#0F172A", "#1E293B"], ink: "#FFFFFF", sub: "rgba(255,255,255,.78)", accent: "#F59E0B", card: "rgba(255,255,255,.07)", line: "rgba(255,255,255,.14)", foot: "rgba(255,255,255,.6)" },
+  light: { bg: ["#FFFFFF", "#F1F5F9"], ink: "#0F172A", sub: "#475569", accent: "#D97706", card: "#FFFFFF", line: "#E2E8F0", foot: "#64748B" },
+  gold:  { bg: ["#FEF3C7", "#FCD9A0"], ink: "#0F172A", sub: "#57534E", accent: "#B45309", card: "rgba(255,255,255,.65)", line: "rgba(180,83,9,.25)", foot: "#78350F" },
+};
+const W = 1080, PAD = 96, FONT = '"Noto Sans KR", sans-serif';
+const logo = new Image(); logo.src = "assets/logo-emblem.png";
+const logoReady = new Promise((r) => { logo.onload = r; logo.onerror = r; });
+
+function wrap(ctx, text, maxW) {
+  const out = [];
+  for (const para of String(text || "").split("\n")) {
+    const words = para.split(/(\s+)/); let line = "";
+    for (const w of words) {
+      const test = line + w;
+      if (ctx.measureText(test).width <= maxW || !line.trim()) {
+        if (ctx.measureText(test).width > maxW) { // 단어 하나가 너무 긴 경우 글자 단위로 자르기
+          for (const ch of w) { if (ctx.measureText(line + ch).width > maxW && line) { out.push(line); line = ch; } else line += ch; }
+        } else line = test;
+      } else { out.push(line.trim()); line = w.trimStart(); }
+    }
+    out.push(line.trim());
+  }
+  return out.filter((l, i, a) => l || (i > 0 && i < a.length - 1));
+}
+function text(ctx, str, x, y, { size, weight = 700, color, lh = 1.4, maxW = W - PAD * 2, maxLines = 99, align = "left" }) {
+  ctx.font = `${weight} ${size}px ${FONT}`; ctx.fillStyle = color; ctx.textAlign = align; ctx.textBaseline = "top";
+  let lines = wrap(ctx, str, maxW);
+  if (lines.length > maxLines) { lines = lines.slice(0, maxLines); lines[maxLines - 1] = lines[maxLines - 1].replace(/.{1}$/, "…"); }
+  lines.forEach((l, i) => ctx.fillText(l, x, y + i * size * lh));
+  return y + lines.length * size * lh;
+}
+function rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
+function hl(str) { return String(str || "").replace(/\[확인 필요[^\]]*\]/g, "[확인 필요]"); }
+
+async function drawSlide(cv, s, i, total, themeKey, H) {
+  cv.width = W; cv.height = H; const ctx = cv.getContext("2d"); const t = THEMES[themeKey];
+  const g = ctx.createLinearGradient(0, 0, W, H); g.addColorStop(0, t.bg[0]); g.addColorStop(1, t.bg[1]);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  // 장식 원
+  ctx.save(); ctx.globalAlpha = themeKey === "navy" ? .16 : .22; const rg = ctx.createRadialGradient(W - 120, 140, 10, W - 120, 140, 420);
+  rg.addColorStop(0, t.accent); rg.addColorStop(1, "transparent"); ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H); ctx.restore();
+  // 상단 브랜드
+  ctx.drawImage(logo, PAD, 70, 64, 64);
+  text(ctx, "샤인부동산", PAD + 80, 76, { size: 28, weight: 900, color: t.ink });
+  text(ctx, "SHINE REAL ESTATE", PAD + 80, 110, { size: 15, weight: 700, color: t.foot });
+  ctx.font = `800 26px ${FONT}`; ctx.fillStyle = t.foot; ctx.textAlign = "right"; ctx.fillText(`${String(i + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`, W - PAD, 92);
+
+  if (s.kind === "cover") {
+    let y = H * 0.30;
+    ctx.font = `800 30px ${FONT}`; const kw = ctx.measureText(s.kicker).width + 44;
+    ctx.fillStyle = t.accent; rr(ctx, PAD, y, kw, 58, 29); ctx.fill();
+    text(ctx, s.kicker, PAD + 22, y + 11, { size: 30, weight: 800, color: themeKey === "navy" ? "#0F172A" : "#FFFFFF" });
+    y = text(ctx, hl(s.title), PAD, y + 96, { size: 92, weight: 900, color: t.ink, lh: 1.25, maxLines: 4 });
+    ctx.fillStyle = t.accent; ctx.fillRect(PAD, y + 28, 120, 8);
+    text(ctx, hl(s.body), PAD, y + 70, { size: 38, weight: 500, color: t.sub, lh: 1.45, maxLines: 3 });
+    text(ctx, "옆으로 넘겨 보세요 →", W - PAD, H - 150, { size: 28, weight: 700, color: t.foot, align: "right", maxW: 600 });
+  } else if (s.kind === "cta") {
+    let y = H * 0.27;
+    text(ctx, s.kicker, PAD, y, { size: 32, weight: 800, color: t.accent });
+    y = text(ctx, hl(s.title), PAD, y + 60, { size: 72, weight: 900, color: t.ink, lh: 1.3, maxLines: 3 });
+    y = text(ctx, hl(s.body), PAD, y + 30, { size: 36, weight: 500, color: t.sub, lh: 1.5, maxLines: 3 });
+    const bx = PAD, by = Math.max(y + 60, H - 470), bw = W - PAD * 2, bh = 300;
+    ctx.fillStyle = t.card; rr(ctx, bx, by, bw, bh, 28); ctx.fill(); ctx.strokeStyle = t.line; ctx.lineWidth = 2; ctx.stroke();
+    text(ctx, "상담 문의", bx + 44, by + 40, { size: 28, weight: 700, color: t.foot });
+    text(ctx, BRAND.tel, bx + 44, by + 82, { size: 76, weight: 900, color: t.ink });
+    text(ctx, "동작구 상도로30길 40, 상가 101호 · 7호선 상도역·장승배기역 도보 5분", bx + 44, by + 190, { size: 26, weight: 500, color: t.sub, maxW: bw - 88, maxLines: 2, lh: 1.4 });
+  } else {
+    let y = H * 0.22;
+    text(ctx, s.kicker, PAD, y, { size: 34, weight: 800, color: t.accent });
+    y = text(ctx, hl(s.title), PAD, y + 62, { size: 74, weight: 900, color: t.ink, lh: 1.28, maxLines: 3 });
+    ctx.fillStyle = t.accent; ctx.fillRect(PAD, y + 26, 90, 7);
+    y = text(ctx, hl(s.body), PAD, y + 70, { size: 40, weight: 500, color: t.sub, lh: 1.55, maxLines: 5 });
+    const pts = (s.points || []).filter(Boolean).slice(0, 3);
+    if (pts.length) {
+      y += 34;
+      for (const p of pts) {
+        ctx.font = `700 34px ${FONT}`; const lines = wrap(ctx, hl(p), W - PAD * 2 - 110).slice(0, 2); const h = 46 + lines.length * 46;
+        ctx.fillStyle = t.card; rr(ctx, PAD, y, W - PAD * 2, h, 20); ctx.fill(); ctx.strokeStyle = t.line; ctx.lineWidth = 2; ctx.stroke();
+        ctx.fillStyle = t.accent; ctx.beginPath(); ctx.arc(PAD + 44, y + h / 2, 14, 0, Math.PI * 2); ctx.fill();
+        lines.forEach((l, k) => { ctx.fillStyle = t.ink; ctx.textAlign = "left"; ctx.textBaseline = "top"; ctx.fillText(l, PAD + 82, y + 23 + k * 46); });
+        y += h + 16; if (y > H - 220) break;
+      }
+    }
+  }
+  // 하단
+  ctx.fillStyle = t.line; ctx.fillRect(PAD, H - 110, W - PAD * 2, 2);
+  text(ctx, "오래가는 신뢰로, 첫 인연을 소중하게", PAD, H - 86, { size: 24, weight: 700, color: t.foot, maxW: 620 });
+  text(ctx, "동작구 아파트 전문 · " + BRAND.tel, W - PAD, H - 86, { size: 24, weight: 700, color: t.foot, align: "right", maxW: 500 });
+}
+
+const theme = () => document.querySelector('input[name="theme"]:checked').value;
+async function drawAll() {
+  await Promise.all([logoReady, document.fonts.load(`900 80px "Noto Sans KR"`), document.fonts.load(`500 40px "Noto Sans KR"`), document.fonts.load(`700 30px "Noto Sans KR"`)]).catch(() => {});
+  const H = +$("ratio").value, total = deck.slides.length;
+  const grid = $("grid"); grid.innerHTML = "";
+  deck.slides.forEach((s, i) => {
+    const box = document.createElement("div"); box.className = "slide";
+    const cv = document.createElement("canvas"); cv.setAttribute("aria-label", `${i + 1}번째 카드: ${s.title}`);
+    box.appendChild(cv);
+    const bar = document.createElement("div"); bar.className = "bar";
+    bar.innerHTML = `<span>${i + 1}장 · ${s.kind === "cover" ? "표지" : s.kind === "cta" ? "마지막" : "본문"}</span><button class="btn line" type="button" data-i="${i}"><span class="ms">download</span>PNG</button>`;
+    box.appendChild(bar); grid.appendChild(box);
+    drawSlide(cv, s, i, total, theme(), H);
+  });
+  $("n").textContent = `${total}장 · 1080×${H}`;
+  buildEditor();
+  $("capBox").hidden = false;
+  $("caption").value = (deck.caption || "") + "\n\n" + (deck.hashtags || []).map((h) => h.startsWith("#") ? h : "#" + h).join(" ");
+  $("cpCap").disabled = $("zip").disabled = false;
+}
+function redraw(i) {
+  const cvs = $("grid").querySelectorAll("canvas");
+  if (i == null) cvs.forEach((cv, k) => drawSlide(cv, deck.slides[k], k, deck.slides.length, theme(), +$("ratio").value));
+  else drawSlide(cvs[i], deck.slides[i], i, deck.slides.length, theme(), +$("ratio").value);
+}
+document.querySelectorAll('input[name="theme"]').forEach((r) => r.addEventListener("change", () => deck && redraw()));
+$("ratio").addEventListener("change", () => deck && drawAll());
+
+// ---------- 문구 편집 ----------
+function buildEditor() {
+  const ed = $("edit"); ed.hidden = false;
+  ed.innerHTML = deck.slides.map((s, i) => `
+    <details${i === 0 ? " open" : ""}><summary>${i + 1}장 문구 수정 <span>${esc(s.title).slice(0, 26)}</span></summary>
+      <div class="eb" data-i="${i}">
+        <div class="row2"><div class="fld"><label>작은 제목</label><input data-k="kicker" value="${esc(s.kicker)}"></div>
+        <div class="fld"><label>제목</label><input data-k="title" value="${esc(s.title)}"></div></div>
+        <div class="fld"><label>본문</label><textarea data-k="body">${esc(s.body)}</textarea></div>
+        ${s.kind === "content" ? `<div class="fld"><label>포인트 (한 줄에 하나, 최대 3개)</label><textarea data-k="points">${esc((s.points || []).join("\n"))}</textarea></div>` : ""}
+      </div></details>`).join("");
+}
+let tmr;
+$("edit").addEventListener("input", (e) => {
+  const box = e.target.closest(".eb"); if (!box) return; const i = +box.dataset.i, k = e.target.dataset.k;
+  deck.slides[i][k] = k === "points" ? e.target.value.split("\n").map((x) => x.trim()).filter(Boolean) : e.target.value;
+  clearTimeout(tmr); tmr = setTimeout(() => redraw(i), 120);
+});
+
+// ---------- 저장 ----------
+const toBlob = (cv) => new Promise((r) => cv.toBlob(r, "image/png"));
+const fname = (i) => `shine-cardnews-${String(i + 1).padStart(2, "0")}.png`;
+$("grid").addEventListener("click", async (e) => {
+  const b = e.target.closest("button[data-i]"); if (!b) return; const i = +b.dataset.i;
+  download(fname(i), await toBlob($("grid").querySelectorAll("canvas")[i]));
+});
+$("zip").addEventListener("click", async () => {
+  if (!window.JSZip) { say("ZIP 기능을 불러오지 못했습니다. 장별 PNG 버튼으로 저장해 주세요.", "err"); return; }
+  say("ZIP 파일을 만드는 중…", "busy");
+  const zip = new JSZip(); const cvs = $("grid").querySelectorAll("canvas");
+  for (let i = 0; i < cvs.length; i++) zip.file(fname(i), await toBlob(cvs[i]));
+  zip.file("caption.txt", $("caption").value);
+  download(`shine-cardnews-${new Date().toISOString().slice(0, 10)}.zip`, await zip.generateAsync({ type: "blob" }));
+  say("ZIP 저장 완료. 휴대폰으로 옮겨 순서대로 인스타그램에 올리세요.");
+});
+$("cpCap").addEventListener("click", async () => say((await copyText($("caption").value)) ? "캡션과 해시태그를 복사했습니다." : "복사에 실패했습니다.", ""));
+</script>
+</body>
+</html>

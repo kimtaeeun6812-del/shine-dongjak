@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>블로그스튜디오 | 샤인부동산</title>
+<meta name="description" content="주제를 입력하면 샤인부동산 톤에 맞춘 부동산 블로그 글 초안을 AI가 작성합니다.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block" rel="stylesheet">
+<link rel="stylesheet" href="assets/tools.css">
+<style>
+.out .pb{padding:0}
+.article{padding:32px 36px;min-height:420px;font-size:16px;line-height:29px;color:#1f2937}
+@media(max-width:767px){.article{padding:22px 18px}}
+.article h1{font-size:26px;line-height:36px;font-weight:900;letter-spacing:-.02em;margin:0 0 18px;color:var(--ink)}
+.article h2{font-size:20px;line-height:30px;font-weight:800;margin:30px 0 10px;padding-left:12px;border-left:4px solid var(--gold);color:var(--ink)}
+.article h3{font-size:17px;font-weight:800;margin:22px 0 8px;color:var(--ink)}
+.article p{margin:0 0 14px}
+.article ul,.article ol{margin:0 0 14px 22px}
+.article li{margin:4px 0}
+.article strong{color:var(--ink)}
+.article blockquote{margin:0 0 14px;padding:12px 16px;background:var(--subtle);border-radius:8px;color:var(--ink-2)}
+.article hr{border:0;border-top:1px solid var(--line);margin:24px 0}
+.article table{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.article th{background:var(--subtle)}
+.article .photo{display:flex;gap:8px;align-items:center;margin:0 0 14px;padding:14px;border:1.5px dashed var(--line-2);border-radius:10px;color:var(--muted);font-size:14px;background:#fff}
+.article .photo .ms{color:var(--gold)}
+.article .chk{background:var(--gold-bg);color:var(--gold-d);border-radius:4px;padding:0 4px;font-weight:700}
+.cursor{display:inline-block;width:8px;height:18px;background:var(--gold);vertical-align:-3px;animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:0}}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 20px;border-top:1px solid var(--subtle);font-size:12.5px;color:var(--muted)}
+.tabs2{display:flex;gap:4px;background:var(--subtle);padding:3px;border-radius:8px}
+.tabs2 button{white-space:nowrap;border:0;background:transparent;padding:5px 12px;border-radius:6px;font-size:13px;font-weight:700;color:var(--ink-2);cursor:pointer}
+.tabs2 button.on{background:#fff;color:var(--ink);box-shadow:var(--sh-rest)}
+#raw{width:100%;min-height:520px;border:0;padding:24px;font-family:Consolas,monospace;font-size:13.5px;line-height:22px;resize:vertical;outline:none;display:none}
+.hist{margin-top:16px}
+.hist ul{list-style:none;display:grid;gap:6px}
+.hist li button{width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 10px;font-size:13px;cursor:pointer;display:flex;justify-content:space-between;gap:8px}
+.hist li button:hover{border-color:var(--line-2);background:var(--subtle)}
+.hist li span{color:var(--muted);font-size:12px;white-space:nowrap}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+@media(max-width:767px){.steps{grid-template-columns:1fr}}
+.steps div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:13px;color:var(--ink-2)}
+.steps b{display:block;color:var(--ink);font-size:13.5px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><span class="top">샤인부동산 <span class="tag">동작구 아파트 전문</span></span><small>SHINE REAL ESTATE</small></a>
+    <nav class="menu" aria-label="주요 메뉴">
+      <a href="index.html#ceo">대표 소개</a><a href="index.html#listings">추천 매물</a><a href="index.html#market">시장 브리핑</a><a href="index.html#services">서비스</a><a href="index.html#faq">FAQ</a><a href="index.html#location">오시는 길</a><a class="tl cur" href="blog-studio.html">블로그스튜디오</a><a class="tl" href="card-news.html">카드뉴스생성기</a>
+    </nav>
+    <div class="nav-r">
+      <button class="btn line sm keybtn" id="keyBtn" type="button"><span class="dot"></span><span class="lbl">AI 설정</span></button>
+      <button class="burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="drawer"><span class="ms">menu</span></button>
+    </div>
+  </div>
+  <nav class="drawer" id="drawer" aria-label="모바일 메뉴">
+    <a href="index.html#ceo">대표 소개</a><a href="index.html#listings">추천 매물</a><a href="index.html#market">시장 브리핑</a><a href="index.html#faq">자주 묻는 질문</a><a href="index.html#location">오시는 길</a><a href="blog-studio.html">블로그스튜디오</a><a href="card-news.html">카드뉴스생성기</a>
+  </nav>
+</header>
+
+<section class="phead">
+  <div class="wrap">
+    <p class="kicker">Blog Studio</p>
+    <h1>블로그스튜디오</h1>
+    <p>주제를 입력하면 샤인부동산의 톤과 원칙(과장 금지, 근거 없는 수치 금지)에 맞춰 블로그 글 초안을 AI가 작성합니다. 완성된 글은 서식째 복사해 네이버 블로그 등에 붙여넣어 게시하세요.</p>
+    <div class="steps">
+      <div><b>1. 주제 입력</b>글 유형·키워드·참고 자료를 넣습니다.</div>
+      <div><b>2. AI 초안 작성</b>실시간으로 글이 써지고, 직접 수정할 수 있습니다.</div>
+      <div><b>3. 복사 → 게시</b>서식 포함 복사 후 블로그 글쓰기에 붙여넣습니다.</div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap tool">
+  <aside class="side">
+    <div class="panel">
+      <div class="ph"><h2><span class="ms">edit_note</span>글 설정</h2></div>
+      <form class="pb" id="form" novalidate>
+        <div class="fld">
+          <label for="topic">주제 <i>*</i></label>
+          <input id="topic" required maxlength="120" placeholder="예: 상도동 신혼부부 첫 전세 계약 체크리스트">
+          <div class="examples" id="ex">
+            <button type="button">상도두산위브트레지움2차 단지 분석</button>
+            <button type="button">전세 계약 전 꼭 확인할 5가지</button>
+            <button type="button">서부선 경전철과 장승배기역 생활권</button>
+            <button type="button">상도동 1층 상가 창업 전 체크포인트</button>
+          </div>
+        </div>
+        <div class="fld"><span class="lbl">글 유형</span>
+          <div class="chipset" id="kind">
+            <input type="radio" name="kind" id="k1" value="단지·지역 분석" checked><label for="k1">단지·지역 분석</label>
+            <input type="radio" name="kind" id="k2" value="계약·절차 가이드"><label for="k2">계약 가이드</label>
+            <input type="radio" name="kind" id="k3" value="시장 동향 해설"><label for="k3">시장 동향</label>
+            <input type="radio" name="kind" id="k4" value="생활·동네 정보"><label for="k4">동네 정보</label>
+            <input type="radio" name="kind" id="k5" value="상가·창업 정보"><label for="k5">상가·창업</label>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="fld"><label for="reader">독자</label>
+            <select id="reader"><option>실거주 매수 고객</option><option>전월세 임차인(신혼부부 포함)</option><option>일반 투자자</option><option>상가 창업 예정자</option><option>집주인(매도·임대)</option></select></div>
+          <div class="fld"><label for="len">분량</label>
+            <select id="len"><option value="1500">짧게 (약 1,500자)</option><option value="2500" selected>보통 (약 2,500자)</option><option value="4000">길게 (약 4,000자)</option></select></div>
+        </div>
+        <div class="fld"><label for="tone">말투</label>
+          <select id="tone"><option value="전문적이고 신뢰감 있는 존댓말">전문적·신뢰감</option><option value="친근하지만 정확한 존댓말">친근하게</option></select></div>
+        <div class="fld"><label for="kw">검색 키워드</label>
+          <input id="kw" placeholder="예: 상도동 전세, 동작구 아파트">
+          <div class="hint">쉼표로 구분. 제목과 본문에 자연스럽게 넣습니다.</div></div>
+        <div class="fld"><label for="ref">참고 자료 (선택)</label>
+          <textarea id="ref" placeholder="실거래가, 매물 정보, 직접 확인한 내용 등을 붙여넣으세요. 여기 없는 수치는 AI가 지어내지 않고 [확인 필요]로 표시합니다."></textarea></div>
+        <button class="btn navy lg gen" id="go" type="submit"><span class="ms">auto_awesome</span>AI로 블로그 글 작성</button>
+        <button class="btn line gen" id="stop" type="button" style="display:none;margin-top:8px"><span class="ms">stop_circle</span>작성 중지</button>
+        <div class="status" id="status" role="status" aria-live="polite"></div>
+        <p class="note"><b>네이버 블로그 안내:</b> 네이버 블로그는 외부 자동 게시 기능(API)을 제공하지 않습니다. 완성 후 <b>서식 포함 복사</b> → <b>블로그 글쓰기</b>에서 붙여넣기 → 사진 추가 후 발행하세요. 게시 전 <span class="pill gold" style="height:20px">[확인 필요]</span> 표시를 꼭 채워 주세요.</p>
+      </form>
+    </div>
+    <div class="panel hist" id="histBox" hidden>
+      <div class="ph"><h2><span class="ms">history</span>최근 작성한 글</h2></div>
+      <div class="pb"><ul id="hist"></ul></div>
+    </div>
+  </aside>
+
+  <section class="panel out" aria-label="작성 결과">
+    <div class="ph">
+      <div class="tabs2" role="tablist"><button type="button" class="on" data-v="pv">미리보기</button><button type="button" data-v="raw">편집(마크다운)</button></div>
+      <div class="toolbar">
+        <button class="btn line sm" id="cpHtml" type="button" disabled><span class="ms">content_copy</span>서식 포함 복사</button>
+        <button class="btn line sm" id="cpTxt" type="button" disabled><span class="ms">notes</span>텍스트 복사</button>
+        <button class="btn line sm" id="cpTag" type="button" disabled><span class="ms">tag</span>해시태그</button>
+        <button class="btn line sm" id="dl" type="button" disabled><span class="ms">download</span>저장</button>
+        <a class="btn gold sm" href="https://blog.naver.com/GoBlogWrite.naver" target="_blank" rel="noopener"><span class="ms">open_in_new</span>네이버 블로그 글쓰기</a>
+      </div>
+    </div>
+    <div class="pb">
+      <article class="article" id="pv">
+        <div class="empty"><span class="ms">article</span>왼쪽에 주제를 입력하고 <b>AI로 블로그 글 작성</b>을 누르세요.<br>사진이 들어갈 자리는 <span class="ms" style="font-size:16px;width:auto;display:inline">image</span> 표시로 안내됩니다.</div>
+      </article>
+      <textarea id="raw" aria-label="마크다운 편집" spellcheck="false"></textarea>
+    </div>
+    <div class="meta"><span id="count">0자</span><span>작성: 샤인부동산 대표 김태은 · AI 초안은 게시 전 반드시 검토하세요</span></div>
+  </section>
+</main>
+
+<footer><div class="wrap">© 2016–2026 SHINE REAL ESTATE · 샤인공인중개사사무소 · 이 도구의 AI 결과물은 초안이며, 게시 책임은 작성자에게 있습니다.</div></footer>
+
+<dialog id="keyDlg" aria-labelledby="keyTitle">
+  <form class="dlg" method="dialog">
+    <h3 id="keyTitle">AI 설정 (Anthropic API 키)</h3>
+    <p>블로그스튜디오와 카드뉴스생성기는 Anthropic의 Claude AI를 사용합니다. 키는 <b>이 브라우저에만 저장</b>되고, AI 서버(api.anthropic.com) 외에는 전송되지 않습니다.</p>
+    <ol><li>console.anthropic.com 에 로그인</li><li>API Keys 메뉴에서 키 발급 (sk-ant- 로 시작)</li><li>아래 칸에 붙여넣고 저장</li></ol>
+    <div class="fld"><label for="keyInput">API 키</label><input id="keyInput" type="password" autocomplete="off" placeholder="sk-ant-..."></div>
+    <div class="state" id="keyState"></div>
+    <div class="warn">공용 PC에서는 사용 후 꼭 <b>키 삭제</b>를 누르세요. 사용량만큼 API 요금이 청구됩니다.</div>
+    <div class="acts"><button class="btn line sm" id="keyDel">키 삭제</button><button class="btn line sm" id="keyClose">닫기</button><button class="btn navy sm" id="keySave">저장</button></div>
+  </form>
+</dialog>
+
+<script type="module">
+import { BRAND, BRAND_SYSTEM, streamText, explainError, mountKeyDialog, mountMenu, getKey, copyText, download } from "./assets/tools.js";
+
+mountKeyDialog(); mountMenu();
+const $ = (id) => document.getElementById(id);
+const pv = $("pv"), raw = $("raw"), st = $("status");
+let md = "", ctrl = null;
+
+// 예시 주제
+$("ex").addEventListener("click", (e) => { if (e.target.tagName === "BUTTON") { $("topic").value = e.target.textContent; $("topic").focus(); } });
+
+// ---------- 간단한 마크다운 렌더러 ----------
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const inline = (s) => esc(s)
+  .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+  .replace(/\[확인 필요[^\]]*\]/g, (m) => `<span class="chk">${m}</span>`);
+function render(src) {
+  const lines = src.replace(/\r/g, "").split("\n"); let h = "", list = null, para = [], tbl = [];
+  const flushP = () => { if (para.length) { h += `<p>${para.map(inline).join("<br>")}</p>`; para = []; } };
+  const flushL = () => { if (list) { h += `</${list}>`; list = null; } };
+  const flushT = () => {
+    if (!tbl.length) return;
+    const rows = tbl.filter((r) => !/^[\s|:-]+$/.test(r));
+    h += "<table>" + rows.map((r, i) => {
+      const cells = r.trim().replace(/^\||\|$/g, "").split("|").map((c) => inline(c.trim()));
+      const tag = i === 0 ? "th" : "td"; return "<tr>" + cells.map((c) => `<${tag}>${c}</${tag}>`).join("") + "</tr>";
+    }).join("") + "</table>"; tbl = [];
+  };
+  for (const ln of lines) {
+    const t = ln.trim();
+    if (t.startsWith("|")) { flushP(); flushL(); tbl.push(t); continue; } else flushT();
+    let m;
+    if (!t) { flushP(); flushL(); continue; }
+    if ((m = t.match(/^(#{1,3})\s+(.*)$/))) { flushP(); flushL(); const n = m[1].length; h += `<h${n}>${inline(m[2])}</h${n}>`; continue; }
+    if (/^(-{3,}|\*{3,})$/.test(t)) { flushP(); flushL(); h += "<hr>"; continue; }
+    if ((m = t.match(/^\[(사진|이미지)\s*:?\s*(.*)\]$/))) { flushP(); flushL(); h += `<div class="photo"><span class="ms">image</span>사진 자리 — ${esc(m[2])}</div>`; continue; }
+    if (t.startsWith(">")) { flushP(); flushL(); h += `<blockquote>${inline(t.replace(/^>\s?/, ""))}</blockquote>`; continue; }
+    if ((m = t.match(/^[-*]\s+(.*)$/))) { flushP(); if (list !== "ul") { flushL(); h += "<ul>"; list = "ul"; } h += `<li>${inline(m[1])}</li>`; continue; }
+    if ((m = t.match(/^\d+[.)]\s+(.*)$/))) { flushP(); if (list !== "ol") { flushL(); h += "<ol>"; list = "ol"; } h += `<li>${inline(m[1])}</li>`; continue; }
+    flushL(); para.push(t);
+  }
+  flushP(); flushL(); flushT(); return h;
+}
+const plain = (s) => s.replace(/^#{1,3}\s+/gm, "").replace(/\*\*(.+?)\*\*/g, "$1").replace(/^>\s?/gm, "");
+function show(live) {
+  pv.innerHTML = render(md) + (live ? '<span class="cursor"></span>' : "");
+  $("count").textContent = md.replace(/\s/g, "").length.toLocaleString() + "자 (공백 제외)";
+}
+function setBusy(b) {
+  $("go").disabled = b; $("stop").style.display = b ? "" : "none";
+  for (const id of ["cpHtml", "cpTxt", "cpTag", "dl"]) $(id).disabled = b || !md;
+}
+function say(msg, kind) { st.className = "status" + (kind === "err" ? " err" : ""); st.innerHTML = (kind === "busy" ? '<span class="spin"></span>' : "") + `<span>${msg}</span>`; }
+
+// ---------- 생성 ----------
+const BLOG_SYSTEM = BRAND_SYSTEM + `
+
+[블로그 글 작성 형식 - 마크다운]
+- 첫 줄: "# 제목" (검색 키워드를 자연스럽게 포함, 40자 이내, 낚시성 표현 금지)
+- 도입 2~3문장 → "## 소제목" 3~5개 → "## 마무리"
+- 사진이 들어가면 좋은 위치에 단독 줄로 [사진: 무엇을 찍은 사진] 을 2~4곳 넣습니다.
+- 필요하면 목록(-), 표(|), 굵게(**)를 사용합니다. 이모지는 쓰지 않습니다.
+- "## 마무리"에는 핵심 요약과 상담 안내(샤인부동산 ${BRAND.tel}, 7호선 상도역·장승배기역 도보 5분)를 담습니다.
+- 마지막에는 "---" 줄 다음에 아래 두 줄만 씁니다.
+  > 본 글은 작성 시점의 정보를 바탕으로 한 참고 자료이며 투자 권유가 아닙니다. ${BRAND.office} · 대표 ${BRAND.ceo} · 등록번호 ${BRAND.regNo} · ${BRAND.tel}
+  해시태그: #키워드1 #키워드2 ... (8~12개)
+- 서문·설명 없이 글 본문만 출력합니다.`;
+
+$("form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const topic = $("topic").value.trim();
+  if (!topic) { say("주제를 입력해 주세요.", "err"); $("topic").focus(); return; }
+  if (!getKey()) { say("먼저 오른쪽 위 'AI 설정'에서 API 키를 저장해 주세요.", "err"); $("keyBtn").click(); return; }
+  const kind = document.querySelector('input[name="kind"]:checked').value;
+  const prompt = `다음 조건으로 블로그 글을 써 주세요.
+- 주제: ${topic}
+- 글 유형: ${kind}
+- 주요 독자: ${$("reader").value}
+- 분량: 공백 제외 약 ${$("len").value}자
+- 말투: ${$("tone").value}
+- 검색 키워드: ${$("kw").value.trim() || "(주제에서 적절히 선택)"}
+- 참고 자료(이 안의 수치만 사용하고, 없는 수치는 [확인 필요]로 표시):
+${$("ref").value.trim() || "(없음)"}`;
+  md = ""; show(true); setBusy(true); say("AI가 글을 쓰고 있습니다…", "busy"); ctrl = new AbortController();
+  switchView("pv");
+  try {
+    await streamText({ system: BLOG_SYSTEM, prompt, effort: "medium", signal: ctrl.signal, onText: (d) => { md += d; show(true); } });
+    say("작성 완료. [확인 필요] 표시를 채우고 사진을 넣은 뒤 게시하세요.");
+    saveHist(topic);
+  } catch (err) {
+    if (ctrl.signal.aborted) say("작성을 중지했습니다. 지금까지 쓴 내용은 남아 있습니다.");
+    else say(explainError(err), "err");
+  } finally { ctrl = null; show(false); raw.value = md; setBusy(false); }
+});
+$("stop").addEventListener("click", () => ctrl && ctrl.abort());
+
+// ---------- 보기 전환 / 편집 ----------
+function switchView(v) {
+  document.querySelectorAll(".tabs2 button").forEach((b) => b.classList.toggle("on", b.dataset.v === v));
+  pv.style.display = v === "pv" ? "" : "none"; raw.style.display = v === "raw" ? "block" : "none";
+  if (v === "raw") raw.value = md; else show(false);
+}
+document.querySelector(".tabs2").addEventListener("click", (e) => { if (e.target.dataset.v) switchView(e.target.dataset.v); });
+raw.addEventListener("input", () => { md = raw.value; $("count").textContent = md.replace(/\s/g, "").length.toLocaleString() + "자 (공백 제외)"; });
+
+// ---------- 복사 / 저장 ----------
+const bodyOnly = () => md.replace(/\n해시태그:.*$/s, "").trim();
+const tags = () => (md.match(/해시태그:\s*(.*)$/m) || [, ""])[1].trim();
+$("cpHtml").addEventListener("click", async () => {
+  const html = render(bodyOnly()).replace(/<div class="photo">.*?<\/div>/g, (m) => `<p style="color:#94A3B8">[${m.replace(/<[^>]+>/g, "").replace("image", "").trim()}]</p>`);
+  try {
+    await navigator.clipboard.write([new ClipboardItem({ "text/html": new Blob([html], { type: "text/html" }), "text/plain": new Blob([plain(bodyOnly())], { type: "text/plain" }) })]);
+    say("서식 포함으로 복사했습니다. 블로그 글쓰기 화면에 붙여넣으세요.");
+  } catch { const ok = await copyText(plain(bodyOnly())); say(ok ? "이 브라우저는 서식 복사를 지원하지 않아 텍스트로 복사했습니다." : "복사에 실패했습니다.", ok ? "" : "err"); }
+});
+$("cpTxt").addEventListener("click", async () => say((await copyText(plain(md))) ? "텍스트로 복사했습니다." : "복사에 실패했습니다."));
+$("cpTag").addEventListener("click", async () => { const t = tags(); say(t ? ((await copyText(t)) ? "해시태그를 복사했습니다: " + t : "복사에 실패했습니다.") : "해시태그가 없습니다."); });
+$("dl").addEventListener("click", () => {
+  const title = (md.match(/^#\s+(.*)$/m) || [, "블로그글"])[1].replace(/[\\/:*?"<>|]/g, "").slice(0, 40);
+  download(title + ".md", new Blob([md], { type: "text/markdown;charset=utf-8" }));
+});
+
+// ---------- 최근 작성 글 (이 브라우저에만 저장) ----------
+const HK = "shine_blog_hist";
+function loadHist() { try { return JSON.parse(localStorage.getItem(HK) || "[]"); } catch { return []; } }
+function saveHist(topic) {
+  const list = loadHist(); list.unshift({ topic, md, at: Date.now() });
+  try { localStorage.setItem(HK, JSON.stringify(list.slice(0, 8))); } catch {}
+  drawHist();
+}
+function drawHist() {
+  const list = loadHist(); $("histBox").hidden = !list.length;
+  $("hist").innerHTML = list.map((h, i) => `<li><button type="button" data-i="${i}">${esc(h.topic)}<span>${new Date(h.at).toLocaleDateString("ko-KR")}</span></button></li>`).join("");
+}
+$("hist").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return; const h = loadHist()[+b.dataset.i]; if (!h) return;
+  md = h.md; raw.value = md; switchView("pv"); setBusy(false); say("저장된 글을 불러왔습니다.");
+});
+drawHist(); setBusy(false);
+</script>
+</body>
+</html>

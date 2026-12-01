@@ -65,15 +65,17 @@ header.scrolled{border-color:var(--line);box-shadow:0 1px 8px rgba(0,0,0,.04)}
 .brand .top{display:flex;align-items:center;gap:6px;font-size:20px;font-weight:900;letter-spacing:-.02em}
 .brand .tag{font-size:10px;font-weight:700;padding:1px 6px;border-radius:4px;background:var(--gold-bg);color:var(--gold-d);border:1px solid rgba(180,83,9,.2)}
 .brand small{font-family:var(--num);font-size:10px;letter-spacing:.18em;color:var(--ink-2);font-weight:600}
-.menu{display:flex;gap:26px}
-.menu a{font-size:14px;font-weight:600;color:var(--ink-2);padding:4px 0;border-bottom:2px solid transparent;transition:color .15s,border-color .15s}
+.menu{display:flex;gap:18px}
+.menu a{font-size:14px;font-weight:600;color:var(--ink-2);padding:4px 0;border-bottom:2px solid transparent;transition:color .15s,border-color .15s;white-space:nowrap}
+.menu a.tool{color:var(--gold-d)}
 .menu a:hover{color:var(--ink);border-color:var(--ink)}
 .nav-r{display:flex;align-items:center;gap:12px}
 .tel{font-family:var(--num);font-weight:700;font-size:15px;display:flex;align-items:center;gap:6px}
 .tel .ms{color:var(--gold)}
 .burger{display:none;width:44px;height:44px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;align-items:center;justify-content:center}
 .drawer{display:none}
-@media(max-width:1180px){.menu{display:none}.burger{display:flex}
+@media(max-width:1440px){.nav-r .tel{display:none}}
+@media(max-width:1240px){.menu{display:none}.burger{display:flex}
   .drawer{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 20px;max-height:0;overflow:hidden;transition:max-height .25s,padding .25s}
   .drawer.open{max-height:420px;padding:4px 20px 18px}
   .drawer a{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:14px;font-weight:700}}
@@ -350,7 +352,7 @@ footer{background:var(--card);border-top:1px solid var(--line);padding:48px 0 40
       <small>SHINE REAL ESTATE</small>
     </a>
     <nav class="menu" aria-label="주요 메뉴">
-      <a href="#ceo">대표 소개</a><a href="#principles">업무 원칙</a><a href="#listings">추천 매물</a><a href="#market">시장 브리핑</a><a href="#services">서비스</a><a href="#area">주력 지역</a><a href="#faq">FAQ</a><a href="#location">오시는 길</a>
+      <a href="#ceo">대표 소개</a><a href="#principles">업무 원칙</a><a href="#listings">추천 매물</a><a href="#market">시장 브리핑</a><a href="#services">서비스</a><a href="#area">주력 지역</a><a href="#faq">FAQ</a><a href="#location">오시는 길</a><a class="tool" href="blog-studio.html">블로그스튜디오</a><a class="tool" href="card-news.html">카드뉴스생성기</a>
     </nav>
     <div class="nav-r">
       <a class="tel" href="tel:01012345678"><span class="ms">call</span>010-1234-5678</a>
@@ -359,7 +361,7 @@ footer{background:var(--card);border-top:1px solid var(--line);padding:48px 0 40
     </div>
   </div>
   <nav class="drawer" id="drawer" aria-label="모바일 메뉴">
-    <a href="#ceo">대표 소개</a><a href="#principles">업무 원칙</a><a href="#listings">추천 매물</a><a href="#market">시장 브리핑</a><a href="#services">서비스</a><a href="#area">주력 지역·동네뉴스</a><a href="#faq">자주 묻는 질문</a><a href="#location">오시는 길</a>
+    <a href="#ceo">대표 소개</a><a href="#principles">업무 원칙</a><a href="#listings">추천 매물</a><a href="#market">시장 브리핑</a><a href="#services">서비스</a><a href="#area">주력 지역·동네뉴스</a><a href="#faq">자주 묻는 질문</a><a href="#location">오시는 길</a><a href="blog-studio.html">블로그스튜디오</a><a href="card-news.html">카드뉴스생성기</a>
   </nav>
 </header>
 
