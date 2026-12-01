@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" font-family="'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif">
+  <title>샤인부동산 찾아오시는 길 약도</title>
+  <!-- 배경 -->
+  <rect width="800" height="560" rx="18" fill="#F6F7F9"/>
+  <!-- 블록(주변 주거지) -->
+  <g fill="#EEF1F5">
+    <rect x="40" y="40" width="200" height="150" rx="10"/>
+    <rect x="300" y="40" width="200" height="150" rx="10"/>
+    <rect x="560" y="40" width="200" height="150" rx="10"/>
+    <rect x="40" y="300" width="200" height="200" rx="10"/>
+    <rect x="560" y="300" width="200" height="200" rx="10"/>
+  </g>
+  <!-- 단지 -->
+  <rect x="290" y="290" width="220" height="210" rx="14" fill="#E2E8F0" stroke="#0F172A" stroke-width="2"/>
+  <g fill="#CBD5E1">
+    <rect x="310" y="344" width="50" height="22" rx="4"/><rect x="375" y="344" width="50" height="22" rx="4"/><rect x="440" y="344" width="50" height="22" rx="4"/>
+    <rect x="310" y="374" width="50" height="22" rx="4"/><rect x="375" y="374" width="50" height="22" rx="4"/><rect x="440" y="374" width="50" height="22" rx="4"/>
+  </g>
+  <text x="400" y="314" text-anchor="middle" font-size="15" font-weight="700" fill="#0F172A">상도두산위브트레지움2차</text>
+  <text x="400" y="332" text-anchor="middle" font-size="12" fill="#475569">582세대 · 상도로30길 40</text>
+
+  <!-- 상도로 (주도로) -->
+  <rect x="0" y="218" width="800" height="50" fill="#FFFFFF" stroke="#D7DDE5"/>
+  <line x1="0" y1="243" x2="800" y2="243" stroke="#F5C46B" stroke-width="2" stroke-dasharray="14 10"/>
+  <text x="400" y="236" text-anchor="middle" font-size="13" font-weight="700" fill="#64748B">상 도 로</text>
+  <!-- 진입 골목 상도로30길 -->
+  <rect x="520" y="268" width="26" height="240" fill="#FFFFFF" stroke="#D7DDE5"/>
+  <text x="533" y="525" text-anchor="middle" font-size="11" fill="#64748B">상도로30길</text>
+
+  <!-- 7호선 -->
+  <line x1="40" y1="206" x2="760" y2="206" stroke="#747F00" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+  <g>
+    <circle cx="110" cy="206" r="15" fill="#fff" stroke="#747F00" stroke-width="5"/>
+    <text x="110" y="211" text-anchor="middle" font-size="13" font-weight="800" fill="#747F00">7</text>
+    <rect x="52" y="146" width="116" height="34" rx="17" fill="#747F00"/>
+    <text x="110" y="168" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">장승배기역</text>
+  </g>
+  <g>
+    <circle cx="690" cy="206" r="15" fill="#fff" stroke="#747F00" stroke-width="5"/>
+    <text x="690" y="211" text-anchor="middle" font-size="13" font-weight="800" fill="#747F00">7</text>
+    <rect x="642" y="146" width="96" height="34" rx="17" fill="#747F00"/>
+    <text x="690" y="168" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">상도역</text>
+  </g>
+
+  <!-- 도보 경로 -->
+  <path d="M110 222 C 160 300, 250 285, 300 470" fill="none" stroke="#D97706" stroke-width="3" stroke-dasharray="6 7"/>
+  <path d="M690 222 C 640 300, 560 280, 505 470" fill="none" stroke="#D97706" stroke-width="3" stroke-dasharray="6 7"/>
+  <rect x="150" y="300" width="84" height="26" rx="13" fill="#fff" stroke="#D97706"/>
+  <text x="192" y="318" text-anchor="middle" font-size="12" font-weight="700" fill="#B45309">도보 약 5분</text>
+  <rect x="580" y="300" width="84" height="26" rx="13" fill="#fff" stroke="#D97706"/>
+  <text x="622" y="318" text-anchor="middle" font-size="12" font-weight="700" fill="#B45309">도보 약 5분</text>
+
+  <!-- 사무소 핀 (단지 상가 101호) -->
+  <g transform="translate(400 472) scale(.8)">
+    <path d="M0 0 C -22 -26 -30 -40 -30 -54 A 30 30 0 1 1 30 -54 C 30 -40 22 -26 0 0 Z" fill="#0F172A" stroke="#D97706" stroke-width="3"/>
+    <circle cx="0" cy="-56" r="13" fill="#D97706"/>
+    <path d="M-6 -56 L0 -63 L6 -56 M-4 -57 V-49 H4 V-57" fill="none" stroke="#0F172A" stroke-width="2.2" stroke-linejoin="round"/>
+  </g>
+  <rect x="300" y="476" width="200" height="30" rx="8" fill="#0F172A"/>
+  <text x="400" y="496" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">샤인부동산 · 상가 101호</text>
+
+  <!-- 방위표 · 주석 -->
+  <g transform="translate(748 520)">
+    <circle r="18" fill="#fff" stroke="#D7DDE5"/>
+    <path d="M0 -13 L5 2 L0 -2 L-5 2 Z" fill="#0F172A"/>
+    <text y="13" text-anchor="middle" font-size="9" font-weight="700" fill="#0F172A">N</text>
+  </g>
+  <text x="40" y="540" font-size="11" fill="#94A3B8">※ 이해를 돕기 위한 약도이며 실제 거리·방향과 차이가 있을 수 있습니다.</text>
+</svg>
