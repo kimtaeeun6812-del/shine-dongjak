@@ -139,8 +139,11 @@ header.scrolled{border-color:var(--line);box-shadow:0 1px 8px rgba(0,0,0,.04)}
 .prin li .ms{font-size:16px;color:var(--gold)}
 
 /* profile */
-.profile{display:grid;grid-template-columns:380px 1fr;gap:56px;align-items:start}
-@media(max-width:1023px){.profile{grid-template-columns:1fr}}
+.profile{display:block}
+.profile .pf-text,.profile .pf-sub{max-width:820px}
+.profile .skills{grid-template-columns:repeat(4,1fr)}
+@media(max-width:1023px){.profile .skills{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.profile .skills{grid-template-columns:1fr}}
 .pf-photo{position:relative;border-radius:24px;overflow:hidden;box-shadow:var(--sh-float);max-width:420px}
 .pf-photo img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
 .pf-photo .cap{position:absolute;left:0;right:0;bottom:0;padding:48px 20px 18px;background:linear-gradient(transparent,rgba(15,23,42,.92));color:#fff}
@@ -437,13 +440,9 @@ footer{background:var(--card);border-top:1px solid var(--line);padding:48px 0 40
 <!-- 3. 대표 프로필 -->
 <section class="sec-white" id="profile">
   <div class="wrap profile">
-    <div class="pf-photo">
-      <img src="assets/ceo.jpg" alt="김태은 대표 프로필 사진" loading="lazy" width="800" height="1000">
-      <div class="cap"><b>김태은 대표</b><span>샤인공인중개사사무소 개업공인중개사</span>
-        <div class="pills"><span class="pill gold">2016년 개업</span><span class="pill navy">동작구 아파트 전문</span></div></div>
-    </div>
     <div>
       <p class="kicker">Expert Profile</p>
+      <div class="pills" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px"><span class="pill navy">김태은 대표 · 개업공인중개사</span><span class="pill gold">2016년 개업</span><span class="pill soft">동작구 아파트 전문</span></div>
       <p class="quote">“임대인이 아닌, <em>실제 운영자의 시각</em>으로 조건을 검토합니다.”</p>
       <p class="pf-sub">부동산 시장 분석과 고객 맞춤형 컨설팅을 지향하는 부동산 전문가 김태은</p>
       <p class="pf-text">직영 매장 운영 지원과 의류 매장 창업·운영을 직접 경험했습니다. 그래서 창업자와 임차인이 실제로 겪는 비용과 운영 부담을 함께 계산합니다. 고객 한 분 한 분의 상황에 맞춰 정직하게 상담하겠습니다.</p>
