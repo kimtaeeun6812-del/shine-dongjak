@@ -50,14 +50,14 @@
   <rect x="580" y="300" width="84" height="26" rx="13" fill="#fff" stroke="#D97706"/>
   <text x="622" y="318" text-anchor="middle" font-size="12" font-weight="700" fill="#B45309">도보 약 5분</text>
 
-  <!-- 사무소 핀 (단지 상가 101호) -->
+  <!-- 사무소 핀 (단지 상가 xxx호) -->
   <g transform="translate(400 472) scale(.8)">
     <path d="M0 0 C -22 -26 -30 -40 -30 -54 A 30 30 0 1 1 30 -54 C 30 -40 22 -26 0 0 Z" fill="#0F172A" stroke="#D97706" stroke-width="3"/>
     <circle cx="0" cy="-56" r="13" fill="#D97706"/>
     <path d="M-6 -56 L0 -63 L6 -56 M-4 -57 V-49 H4 V-57" fill="none" stroke="#0F172A" stroke-width="2.2" stroke-linejoin="round"/>
   </g>
   <rect x="300" y="476" width="200" height="30" rx="8" fill="#0F172A"/>
-  <text x="400" y="496" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">샤인부동산 · 상가 101호</text>
+  <text x="400" y="496" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">샤인부동산 · 상가 xxx호</text>
 
   <!-- 방위표 · 주석 -->
   <g transform="translate(748 520)">

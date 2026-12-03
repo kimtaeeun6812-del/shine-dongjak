@@ -39,7 +39,7 @@
   <div class="wrap nav">
     <a class="brand" href="index.html"><img class="logo" src="assets/logo-emblem.png" alt="샤인부동산 로고" width="42" height="42"><span class="txt"><span class="top">샤인부동산 <span class="tag">동작구 아파트 전문</span></span><small>SHINE REAL ESTATE</small></span></a>
     <nav class="menu" aria-label="주요 메뉴">
-      <a href="index.html#ceo">대표 소개</a><a href="index.html#listings">추천 매물</a><a href="index.html#market">시장 브리핑</a><a href="index.html#services">서비스</a><a href="index.html#faq">FAQ</a><a href="index.html#location">오시는 길</a><a class="tl" href="blog-studio.html">블로그스튜디오</a><a class="tl cur" href="card-news.html">카드뉴스생성기</a>
+      <a href="index.html#ceo">대표 소개</a><a href="index.html#listings">추천 매물</a><a href="index.html#services">서비스</a><a href="index.html#faq">FAQ</a><a href="index.html#location">오시는 길</a><a class="tl" href="dashboard.html">시장 대시보드</a><a class="tl" href="blog-studio.html">블로그스튜디오</a><a class="tl cur" href="card-news.html">카드뉴스생성기</a>
     </nav>
     <div class="nav-r">
       <button class="btn line sm keybtn" id="keyBtn" type="button"><span class="dot"></span><span class="lbl">AI 설정</span></button>
@@ -47,7 +47,7 @@
     </div>
   </div>
   <nav class="drawer" id="drawer" aria-label="모바일 메뉴">
-    <a href="index.html#ceo">대표 소개</a><a href="index.html#listings">추천 매물</a><a href="index.html#market">시장 브리핑</a><a href="index.html#faq">자주 묻는 질문</a><a href="index.html#location">오시는 길</a><a href="blog-studio.html">블로그스튜디오</a><a href="card-news.html">카드뉴스생성기</a>
+    <a href="index.html#ceo">대표 소개</a><a href="index.html#listings">추천 매물</a><a href="index.html#market">시장 브리핑</a><a href="index.html#faq">자주 묻는 질문</a><a href="index.html#location">오시는 길</a><a href="dashboard.html">시장 대시보드</a><a href="blog-studio.html">블로그스튜디오</a><a href="card-news.html">카드뉴스생성기</a>
   </nav>
 </header>
 
@@ -258,7 +258,7 @@ async function drawSlide(cv, s, i, total, themeKey, H) {
     ctx.fillStyle = t.card; rr(ctx, bx, by, bw, bh, 28); ctx.fill(); ctx.strokeStyle = t.line; ctx.lineWidth = 2; ctx.stroke();
     text(ctx, "상담 문의", bx + 44, by + 40, { size: 28, weight: 700, color: t.foot });
     text(ctx, BRAND.tel, bx + 44, by + 82, { size: 76, weight: 900, color: t.ink });
-    text(ctx, "동작구 상도로30길 40, 상가 101호 · 7호선 상도역·장승배기역 도보 5분", bx + 44, by + 190, { size: 26, weight: 500, color: t.sub, maxW: bw - 88, maxLines: 2, lh: 1.4 });
+    text(ctx, "동작구 상도로30길 40, 상가 xxx호 · 7호선 상도역·장승배기역 도보 5분", bx + 44, by + 190, { size: 26, weight: 500, color: t.sub, maxW: bw - 88, maxLines: 2, lh: 1.4 });
   } else {
     let y = H * 0.22;
     text(ctx, s.kicker, PAD, y, { size: 34, weight: 800, color: t.accent });
