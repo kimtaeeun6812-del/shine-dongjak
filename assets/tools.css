@@ -21,7 +21,10 @@ img{max-width:100%;display:block}
 /* header */
 header{position:sticky;top:0;z-index:50;background:rgba(248,250,252,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
 .nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand{display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:10px}
+.brand .logo{width:42px;height:42px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px var(--line);flex:0 0 42px}
+.brand .txt{display:flex;flex-direction:column}
+@media(max-width:420px){.brand .tag{display:none}}
 .brand .top{display:flex;align-items:center;gap:6px;font-size:19px;font-weight:900;letter-spacing:-.02em}
 .brand .tag{font-size:10px;font-weight:700;padding:1px 6px;border-radius:4px;background:var(--gold-bg);color:var(--gold-d);border:1px solid rgba(180,83,9,.2)}
 .brand small{font-family:var(--num);font-size:10px;letter-spacing:.18em;color:var(--ink-2);font-weight:600}
